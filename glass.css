@@ -649,3 +649,98 @@ button.secondary,
     }
   }
 }
+
+/* Clear glass: keep the refraction and edge highlights, remove the pane tint. */
+.card,
+.module,
+.notice,
+.msg,
+.doc,
+.result {
+  background-color: transparent;
+  background-image: none;
+  border-color: rgba(91, 157, 218, 0.24);
+  box-shadow: 0 14px 40px rgba(35, 83, 125, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  backdrop-filter: url("#pocib-liquid-refraction") blur(6px) saturate(190%) contrast(1.04);
+  -webkit-backdrop-filter: blur(6px) saturate(190%) contrast(1.04);
+}
+
+.card::before,
+.module::before,
+.notice::before,
+.msg::before,
+.doc::before,
+.result::before {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 12% 78%, rgba(83, 174, 255, 0.16));
+  opacity: 0.22;
+}
+
+.module {
+  color: var(--glass-ink);
+  border-color: rgba(71, 145, 211, 0.38);
+  box-shadow: 0 0 0 1px rgba(71, 145, 211, 0.08), 0 12px 32px rgba(35, 83, 125, 0.07);
+}
+
+.module span {
+  color: var(--glass-muted);
+}
+
+.msg.me,
+.result.ok,
+.result.warn,
+.result.bad {
+  background-color: transparent;
+  background-image: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card,
+  .module,
+  .notice,
+  .msg,
+  .doc,
+  .result {
+    background-color: transparent;
+    background-image: none;
+    border-color: rgba(153, 202, 255, 0.24);
+    box-shadow: 0 14px 42px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(220, 239, 255, 0.12);
+    backdrop-filter: url("#pocib-liquid-refraction") blur(7px) saturate(175%) contrast(1.08);
+    -webkit-backdrop-filter: blur(7px) saturate(175%) contrast(1.08);
+  }
+
+  .card::before,
+  .module::before,
+  .notice::before,
+  .msg::before,
+  .doc::before,
+  .result::before {
+    background:
+      linear-gradient(135deg, rgba(206, 230, 255, 0.14), transparent 13% 79%, rgba(82, 166, 255, 0.12));
+    opacity: 0.2;
+  }
+
+  .module {
+    color: #f0f7ff;
+    border-color: rgba(113, 190, 255, 0.54);
+    box-shadow: 0 0 0 1px rgba(102, 182, 255, 0.2), 0 0 25px rgba(48, 146, 227, 0.18);
+  }
+
+  .module span {
+    color: #c9ddf1;
+  }
+
+  .module:hover {
+    color: #fff;
+    border-color: rgba(174, 218, 255, 0.78);
+    box-shadow: 0 0 0 1px rgba(102, 182, 255, 0.3), 0 0 30px rgba(48, 146, 227, 0.3);
+  }
+
+  .msg.me,
+  .result.ok,
+  .result.warn,
+  .result.bad {
+    background-color: transparent;
+    background-image: none;
+  }
+}
