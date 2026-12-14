@@ -1,10 +1,10 @@
-# POCIB i+ 国际贸易谈判模拟器
+# POCIB i+ 国际商务智能体实验站
 
-中文静态练习站点，可用 GitHub Pages 发布。提供角色设置、十国风格、市场开发至履约复盘阶段、规则驱动对话、条款记录、练习估分及 TXT 导出。
+三个独立教学网页：
+- [实验一：国际贸易谈判](https://moixuan.github.io/POCIB-i-plus-agent/#negotiation) — 角色扮演、国家风格与练习评分。
+- [实验二：国际贸易合同审核](https://moixuan.github.io/POCIB-i-plus-agent/contract-review/) — 条款完整度、模糊表述提示与 TXT 报告。
+- [实验三：国际贸易审单助手](https://moixuan.github.io/POCIB-i-plus-agent/document-audit/) — 单据清单与关键字段交叉核对。
 
-> 当前不是大语言模型，仅为规则驱动前端演示；评分非正式成绩。对话只在浏览器内存中，不上传。禁止把 API 密钥、教师答案或商业机密写入公开网页。模型接入应使用受保护的服务端代理。
+页面均为浏览器规则演示，不是真实大语言模型；结果仅供练习，不构成正式成绩、法律意见、银行审单或报关结论。文本在本地处理，不上传。请勿输入个人信息或商业机密。单据助手仅支持粘贴或导入 TXT，不直接解析 PDF、扫描件或 Word。
 
-## 发布
-到 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。提交到 `main` 后自动部署，也可从 **Actions → Deploy static site to GitHub Pages → Run workflow** 手动触发。
-
-预期网址：<https://moixuan.github.io/POCIB-i-plus-agent/>。首次工作流成功后访问。无需依赖，本地直接打开 `index.html` 预览。
+Pages 使用 GitHub Actions 发布。更新 `main` 后自动部署。
