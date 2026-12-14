@@ -1,7 +1,7 @@
 # POCIB i+ 国际商务智能体实验站
 
 三个独立教学网页：
-- [实验一：国际贸易谈判](https://moixuan.github.io/POCIB-i-plus-agent/#negotiation) — 角色扮演、国家风格与练习评分。
+- [实验一：国际贸易谈判](https://moixuan.github.io/POCIB-i-plus-agent/#negotiation) — 角色扮演、国家风格与练习评分；可留在本页或另开独立聊天页。
 - [实验二：国际贸易合同审核](https://moixuan.github.io/POCIB-i-plus-agent/contract-review/) — 条款完整度、模糊表述提示与 TXT 报告。
 - [实验三：国际贸易审单助手](https://moixuan.github.io/POCIB-i-plus-agent/document-audit/) — 单据清单与关键字段交叉核对。
 

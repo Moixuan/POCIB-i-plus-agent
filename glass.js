@@ -23,6 +23,73 @@
   pageTitle.setAttribute("aria-label", pageTitle.textContent);
   header.append(pageTitle);
 
+  const negotiation = document.querySelector("#negotiation");
+  if (negotiation) {
+    const standalone = new URLSearchParams(window.location.search).get("chat") === "standalone";
+    if (standalone) {
+      document.body.classList.add("standalone-chat");
+      pageTitle.textContent = "POCIB i+ · 独立谈判";
+      pageTitle.setAttribute("aria-label", pageTitle.textContent);
+    }
+
+    const choice = document.createElement("section");
+    choice.className = "workspace-choice";
+    choice.setAttribute("aria-label", "聊天页面选择");
+    const copy = document.createElement("div");
+    copy.className = "workspace-choice-copy";
+    const heading = document.createElement("strong");
+    heading.textContent = standalone ? "独立聊天页面" : "选择谈判方式";
+    const description = document.createElement("p");
+    description.textContent = standalone
+      ? "本窗口独立运行；实验首页仍保留在原页面。"
+      : "留在本页继续，或在新页面专注谈判；两边互不影响。";
+    copy.append(heading, description);
+
+    const actions = document.createElement("div");
+    actions.className = "workspace-choice-actions";
+    const stayLink = document.createElement("a");
+    stayLink.className = "button secondary";
+    stayLink.href = standalone ? "./" : "#negotiation";
+    stayLink.textContent = standalone ? "返回实验首页" : "留在本页继续";
+    actions.append(stayLink);
+
+    const openLink = document.createElement("a");
+    openLink.className = "button";
+    openLink.href = standalone ? "?chat=standalone" : "?chat=standalone";
+    openLink.textContent = standalone ? "再开一个聊天页 ↗" : "另开聊天页面 ↗";
+    openLink.setAttribute("aria-label", openLink.textContent);
+    openLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      const config = Object.fromEntries(
+        ["role", "nation", "product", "qty", "terms"].map((id) => [
+          id,
+          document.getElementById(id)?.value ?? ""
+        ])
+      );
+      sessionStorage.setItem("pocib-chat-config", JSON.stringify(config));
+      const newPage = window.open(openLink.href, "_blank");
+      sessionStorage.removeItem("pocib-chat-config");
+      if (!newPage) description.textContent = "浏览器拦截了新窗口，请允许弹出窗口后重试。";
+    });
+    actions.append(openLink);
+    choice.append(copy, actions);
+    negotiation.before(choice);
+
+    if (standalone) {
+      const storedConfig = sessionStorage.getItem("pocib-chat-config");
+      sessionStorage.removeItem("pocib-chat-config");
+      window.opener = null;
+      if (storedConfig) {
+        const config = JSON.parse(storedConfig);
+        for (const id of ["role", "nation", "product", "qty", "terms"]) {
+          const field = document.getElementById(id);
+          if (field && typeof config[id] === "string") field.value = config[id];
+        }
+        document.getElementById("start")?.click();
+      }
+    }
+  }
+
   const surfaces = new Set();
   const surfaceSelector = ".card, .module, .notice, .msg, .doc, .result";
   const registerSurfaces = (root) => {

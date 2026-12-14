@@ -865,3 +865,321 @@ body * {
     color: #aeaeb2;
   }
 }
+
+body:has(#negotiation) main {
+  width: min(100% - 40px, 1220px);
+  max-width: 1220px;
+  margin: 34px auto 56px;
+  padding: 0;
+}
+
+body:has(#negotiation) main > h1 {
+  margin: 0;
+  color: #102a43;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+body:has(#negotiation) main > h1 + .muted {
+  margin: 10px 0 24px;
+  font-size: 15px;
+}
+
+.modules {
+  gap: 14px;
+  margin: 0 0 16px;
+}
+
+.modules .module {
+  min-height: 112px;
+  padding: 19px;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+.modules .module b {
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.modules .module span {
+  display: block;
+  line-height: 1.55;
+}
+
+body:has(#negotiation) main > .notice {
+  margin: 0 0 22px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  line-height: 1.55;
+}
+
+#negotiation {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.78fr) minmax(320px, 1.1fr) minmax(230px, 0.78fr);
+  gap: 18px;
+  align-items: start;
+  scroll-margin-top: 76px;
+}
+
+#negotiation > aside {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  position: sticky;
+  top: 76px;
+  margin: 0;
+  padding: 22px;
+  border-radius: 20px;
+}
+
+#negotiation > aside h3 {
+  margin: 0 0 18px;
+  font-size: 21px;
+}
+
+#negotiation > aside label {
+  margin: 14px 0 6px;
+  font-size: 13px;
+}
+
+#negotiation > aside input,
+#negotiation > aside select,
+#negotiation > aside textarea {
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+#negotiation > aside textarea {
+  min-height: 76px;
+}
+
+#negotiation > aside #start {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 16px;
+  border-radius: 13px;
+}
+
+#negotiation > aside .muted {
+  margin: 14px 0 0;
+  line-height: 1.55;
+}
+
+#negotiation > section {
+  display: contents;
+}
+
+#negotiation > section > .tabs {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px;
+  border-radius: 16px;
+}
+
+#negotiation > section > .tabs button {
+  min-height: 38px;
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 11px;
+}
+
+#negotiation > section > .card:has(.msgs) {
+  grid-column: 2;
+  grid-row: 2;
+  width: min(100%, 360px, 45vh);
+  margin: 0 auto;
+  padding: 14px;
+  border-radius: 28px;
+}
+
+#negotiation > section > .card:has(#termsOut) {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: start;
+  margin: 0;
+  padding: 22px;
+  border-radius: 20px;
+}
+
+#negotiation > section > .card:has(#termsOut) > b {
+  font-size: 18px;
+}
+
+#negotiation > section > .card:has(#termsOut) > #termsOut {
+  min-height: 44px;
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.workspace-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 24px;
+  padding: 17px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 12px 32px rgba(35, 83, 125, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+
+.workspace-choice-copy strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--glass-ink);
+  font-size: 16px;
+}
+
+.workspace-choice-copy p {
+  margin: 0;
+  color: var(--glass-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.workspace-choice-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 9px;
+}
+
+.workspace-choice-actions .button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 14px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+body.standalone-chat main > :not(#negotiation):not(.workspace-choice) {
+  display: none;
+}
+
+body.standalone-chat main > .workspace-choice {
+  display: flex;
+}
+
+body.standalone-chat main {
+  margin-top: 22px;
+}
+
+body.standalone-chat #negotiation > aside {
+  grid-row: 1 / span 2;
+}
+
+body.standalone-chat .workspace-choice {
+  margin-bottom: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:has(#negotiation) main > h1 {
+    color: #eef5ff;
+  }
+
+  .workspace-choice {
+    background: rgba(12, 21, 34, 0.46);
+    border-color: rgba(180, 211, 255, 0.14);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  #negotiation > section > .card:has(#termsOut) > #termsOut {
+    background: rgba(8, 15, 25, 0.34);
+  }
+}
+
+@media (max-width: 900px) {
+  body:has(#negotiation) main {
+    width: min(100% - 32px, 720px);
+  }
+
+  #negotiation {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+  }
+
+  #negotiation > aside {
+    position: static;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+
+  #negotiation > section > .tabs {
+    grid-column: 2;
+    grid-row: 1;
+    flex-wrap: wrap;
+  }
+
+  #negotiation > section > .card:has(.msgs) {
+    grid-column: 2;
+    grid-row: 2;
+    width: min(100%, 360px, 45vh);
+  }
+
+  #negotiation > section > .card:has(#termsOut) {
+    grid-column: 1 / 3;
+    grid-row: 4;
+  }
+}
+
+@media (max-width: 680px) {
+  body:has(#negotiation) main {
+    width: min(100% - 24px, 520px);
+    margin-top: 22px;
+  }
+
+  .modules {
+    grid-template-columns: 1fr;
+  }
+
+  .modules .module {
+    min-height: 0;
+  }
+
+  .workspace-choice {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .workspace-choice-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .workspace-choice-actions .button {
+    text-align: center;
+  }
+
+  #negotiation {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  #negotiation > aside,
+  #negotiation > section > .tabs,
+  #negotiation > section > .card:has(.msgs),
+  #negotiation > section > .card:has(#termsOut) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  #negotiation > section > .tabs {
+    justify-content: flex-start;
+  }
+
+  #negotiation > section > .card:has(.msgs) {
+    width: min(100%, 360px, 56.25vh);
+  }
+}
