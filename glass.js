@@ -25,6 +25,43 @@
   const header = document.querySelector("header");
   if (!header) return;
 
+  const chatTitle = document.querySelector("#title");
+  if (chatTitle) {
+    const avatar = document.createElement("span");
+    avatar.className = "merchant-avatar";
+    avatar.setAttribute("role", "img");
+    avatar.setAttribute("aria-label", "默认商户头像");
+
+    const merchantName = document.createElement("span");
+    merchantName.className = "merchant-name";
+
+    const phaseName = document.createElement("span");
+    phaseName.className = "chat-phase";
+
+    const renderChatTitle = (value) => {
+      const parts = value.split("·").map((part) => part.trim()).filter(Boolean);
+      const nation = document.querySelector("#nation")?.value ?? "中国";
+      const role = document.querySelector("#role")?.value === "买方" ? "卖方" : "买方";
+      merchantName.textContent = `${nation}${role}商户`;
+      phaseName.textContent = value === "尚未开始" ? "" : (parts.at(-1) ?? "");
+      observer.disconnect();
+      chatTitle.replaceChildren(avatar, merchantName, phaseName);
+      observer.observe(chatTitle, { childList: true, characterData: true, subtree: true });
+    };
+
+    const observer = new MutationObserver(() => {
+      renderChatTitle(chatTitle.textContent.trim());
+    });
+    observer.observe(chatTitle, { childList: true, characterData: true, subtree: true });
+    renderChatTitle(chatTitle.textContent.trim());
+
+    for (const id of ["nation", "role"]) {
+      document.getElementById(id)?.addEventListener("change", () => {
+        renderChatTitle(phaseName.textContent);
+      });
+    }
+  }
+
   const pageTitle = document.createElement("span");
   pageTitle.className = "site-title";
   pageTitle.textContent = document.title
@@ -98,6 +135,71 @@
         document.getElementById("start")?.click();
       }
     }
+  }
+
+  const chatInput = document.querySelector("#input");
+  const chatCard = document.querySelector("#negotiation > section > .card:has(.msgs)");
+  const mobileChat = window.matchMedia("(max-width: 680px)");
+  if (chatInput && chatCard) {
+    let scrollBeforeKeyboard = 0;
+    let pointerStarted = false;
+    let focusTimer = 0;
+
+    const dismissKeyboard = document.createElement("button");
+    dismissKeyboard.className = "chat-keyboard-dismiss";
+    dismissKeyboard.type = "button";
+    dismissKeyboard.textContent = "完成";
+    dismissKeyboard.setAttribute("aria-label", "收起键盘并返回页面内容");
+    dismissKeyboard.addEventListener("click", () => chatInput.blur());
+    chatCard.append(dismissKeyboard);
+
+    const updateVisualViewport = () => {
+      const viewport = window.visualViewport;
+      const height = viewport?.height ?? window.innerHeight;
+      const offsetTop = viewport?.offsetTop ?? 0;
+      const bottomGap = Math.max(0, window.innerHeight - offsetTop - height);
+      document.documentElement.style.setProperty("--chat-visual-height", `${height}px`);
+      document.documentElement.style.setProperty("--chat-visual-bottom-gap", `${bottomGap}px`);
+    };
+
+    const restoreScroll = () => {
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: scrollBeforeKeyboard, behavior: "instant" });
+      });
+    };
+
+    chatInput.addEventListener("pointerdown", () => {
+      if (mobileChat.matches) {
+        scrollBeforeKeyboard = window.scrollY;
+        pointerStarted = true;
+      }
+    }, { passive: true });
+
+    chatInput.addEventListener("focus", () => {
+      if (!mobileChat.matches) return;
+      if (!pointerStarted) scrollBeforeKeyboard = window.scrollY;
+      pointerStarted = false;
+      window.clearTimeout(focusTimer);
+      focusTimer = window.setTimeout(() => {
+        pointerStarted = false;
+      }, 0);
+
+      document.body.classList.add("chat-keyboard-open");
+      updateVisualViewport();
+      window.visualViewport?.addEventListener("resize", updateVisualViewport);
+      window.visualViewport?.addEventListener("scroll", updateVisualViewport);
+      restoreScroll();
+    });
+
+    chatInput.addEventListener("blur", () => {
+      if (!document.body.classList.contains("chat-keyboard-open")) return;
+      document.body.classList.remove("chat-keyboard-open");
+      window.visualViewport?.removeEventListener("resize", updateVisualViewport);
+      window.visualViewport?.removeEventListener("scroll", updateVisualViewport);
+      document.documentElement.style.removeProperty("--chat-visual-height");
+      document.documentElement.style.removeProperty("--chat-visual-bottom-gap");
+      restoreScroll();
+    });
   }
 
   const surfaces = new Set();
