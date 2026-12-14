@@ -825,3 +825,43 @@ body * {
   border-radius: 18px 18px 6px 18px;
   box-shadow: 0 3px 8px rgba(0, 122, 255, 0.2);
 }
+
+@media (prefers-color-scheme: dark) {
+  .grid > section > .card:has(.msgs) {
+    color: #fff;
+    background: #000;
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .grid > section > .card:has(.msgs) > #title,
+  .grid > section > .card:has(.msgs) .muted {
+    color: #fff;
+  }
+
+  .grid > section > .card:has(.msgs) > .msgs {
+    color: #fff;
+    background: #000;
+  }
+
+  .msgs > .msg {
+    color: #fff;
+    background-color: #3a3a3c;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .msgs > .msg.me {
+    color: #fff;
+    background-color: #007aff;
+    border-color: rgba(145, 202, 255, 0.24);
+  }
+
+  .grid > section > .card:has(.msgs) .bar textarea {
+    color: #fff;
+    background: #1c1c1e;
+    border-color: #3a3a3c;
+  }
+
+  .grid > section > .card:has(.msgs) .bar textarea::placeholder {
+    color: #aeaeb2;
+  }
+}
