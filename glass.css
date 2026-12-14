@@ -762,6 +762,25 @@ body * {
   display: none;
 }
 
+.grid > section > .card:has(.msgs) > #title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.grid > section > .card:has(.msgs) > #title::before {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  background-color: #e5e5ea;
+  background-image:
+    radial-gradient(circle at 50% 38%, #8e8e93 0 20%, transparent 21%),
+    radial-gradient(ellipse at 50% 105%, #8e8e93 0 40%, transparent 41%);
+  border-radius: 50%;
+  content: "";
+}
+
 .grid > section > .card:has(.msgs) > .msgs {
   box-sizing: border-box;
   flex: 1 1 0;
