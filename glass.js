@@ -12,6 +12,16 @@
     </filter>`;
   document.body.prepend(svg);
 
+  const glassStylesheet = [...document.querySelectorAll('link[rel="stylesheet"]')]
+    .find((link) => link.href.endsWith("/glass.css"));
+  if (glassStylesheet) {
+    const favicon = document.createElement("link");
+    favicon.rel = "icon";
+    favicon.type = "image/svg+xml";
+    favicon.href = new URL("favicon.svg", glassStylesheet.href).href;
+    document.head.append(favicon);
+  }
+
   const header = document.querySelector("header");
   if (!header) return;
 
