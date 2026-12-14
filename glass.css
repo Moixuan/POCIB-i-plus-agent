@@ -739,3 +739,47 @@ body,
 body * {
   font-family: var(--glass-font) !important;
 }
+
+.msgs > .msg {
+  align-self: flex-start;
+  flex: 0 0 auto;
+  width: fit-content;
+  max-width: min(85%, 42rem);
+  padding: 9px 13px;
+  color: #1c1c1e;
+  background-color: rgba(229, 229, 234, 0.96);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 46%);
+  border: 1px solid rgba(60, 60, 67, 0.1);
+  border-radius: 18px 18px 18px 6px;
+  box-shadow: 0 2px 6px rgba(28, 28, 30, 0.08);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.msgs > .msg.me {
+  align-self: flex-end;
+  color: #fff;
+  background-color: #0a84ff;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 50%);
+  border-color: rgba(0, 94, 190, 0.18);
+  border-radius: 18px 18px 6px 18px;
+  box-shadow: 0 3px 8px rgba(0, 122, 255, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  .msgs > .msg {
+    color: #f2f2f7;
+    background-color: rgba(58, 58, 60, 0.96);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 46%);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.22);
+  }
+
+  .msgs > .msg.me {
+    color: #fff;
+    background-color: #0a84ff;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 50%);
+    border-color: rgba(145, 202, 255, 0.24);
+    box-shadow: 0 3px 9px rgba(0, 122, 255, 0.27);
+  }
+}
